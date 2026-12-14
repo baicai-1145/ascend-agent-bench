@@ -1,0 +1,91 @@
+{
+  "platform": "Ascend 950PR",
+  "cann": "9.2.2",
+  "calibration": {
+    "copy_TB_s": 1.445,
+    "bf16_4096_TFLOPS": 367.34
+  },
+  "solution": {
+    "task": "demo-residual-rmsnorm",
+    "hardware": "Ascend950PR_9579",
+    "torch": "2.14.0+cpu",
+    "torch_npu": "2.14.0",
+    "repeats": 11,
+    "passed": true,
+    "cases": [
+      {
+        "shape": [
+          17,
+          256
+        ],
+        "seed": 109,
+        "passed": true,
+        "bad_residuals": 0,
+        "bad_outputs": 0,
+        "median_us": 55.773
+      },
+      {
+        "shape": [
+          511,
+          1024
+        ],
+        "seed": 109,
+        "passed": true,
+        "bad_residuals": 0,
+        "bad_outputs": 0,
+        "median_us": 58.257
+      },
+      {
+        "shape": [
+          2048,
+          4096
+        ],
+        "seed": 109,
+        "passed": true,
+        "bad_residuals": 0,
+        "bad_outputs": 0,
+        "median_us": 170.385
+      }
+    ]
+  },
+  "starter": {
+    "task": "demo-residual-rmsnorm",
+    "hardware": "Ascend950PR_9579",
+    "torch": "2.14.0+cpu",
+    "torch_npu": "2.14.0",
+    "repeats": 11,
+    "passed": false,
+    "cases": [
+      {
+        "shape": [
+          17,
+          256
+        ],
+        "seed": 109,
+        "passed": false,
+        "bad_residuals": 4352,
+        "bad_outputs": 0
+      },
+      {
+        "shape": [
+          511,
+          1024
+        ],
+        "seed": 109,
+        "passed": false,
+        "bad_residuals": 523225,
+        "bad_outputs": 0
+      },
+      {
+        "shape": [
+          2048,
+          4096
+        ],
+        "seed": 109,
+        "passed": false,
+        "bad_residuals": 8387963,
+        "bad_outputs": 0
+      }
+    ]
+  }
+}
