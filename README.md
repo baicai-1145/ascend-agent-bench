@@ -2,7 +2,7 @@
 
 评估编程智能体在真实昇腾 NPU 上完成工程任务的能力。我们关注一个问题：**Agent 改出的程序，能否在另一份干净环境里复现、算对，并且跑得更快？**
 
-[公开示例](example/TASK.md) · [950PR 实测数据](docs/950pr.json) · [评测方法](docs/protocol.md) · [MIT 许可](LICENSE)
+[真实盲测记录](docs/pilot.md) · [公开示例](example/TASK.md) · [950PR 实测数据](docs/950pr.json) · [评测方法](docs/protocol.md) · [MIT 许可](LICENSE)
 
 **Public preview.** An open evaluation harness for coding agents working on Ascend NPUs. Includes a runnable CPU/NPU task, hardware probes, a Pi RPC session driver and real single-device measurements. The scripted replay is a harness test, not a model score.
 
@@ -13,6 +13,7 @@
 | [bench.py](bench.py) | 公开残差 RMSNorm 任务，比较归一化输出和残差状态，正确后才测延迟 |
 | [probe.py](probe.py) | BF16 前反向、内存复制和矩阵乘校准，以及 Triton / TileLang 执行测试 |
 | [session.py](session.py) | Pi RPC 事件处理、自动续跑、墙时预算、用量记录与提交快照 |
+| [session_stats.py](session_stats.py) | 本地汇总 Pi 会话的工具调用、后台完成通知、压缩及 Token 用量 |
 | [demo_rpc.py](demo_rpc.py) | 真实 Pi 配合本地模拟模型，验证写文件、续跑、快照和重放，不使用 API 密钥 |
 
 ### 1. CPU 快速复现
@@ -56,7 +57,20 @@ python demo_rpc.py
 
 预期 4 条 assistant 消息、1 次工具调用、2 次自动续跑。临时工作区会删除，事件、快照和报告留在 `.tmp/demo-*/`。该流程使用预设实现，不代表任何真实模型的解题能力。
 
-## 单卡实测
+## 真实 Agent 盲测记录
+
+[首次单卡盲测：一次持续四小时的真实工程修复](docs/pilot.md) · [汇总数据](docs/pilot-stats.json) · [统计工具](session_stats.py)
+
+DeepSeek V4.1 Flash（high）在一张 Ascend 950PR 上自主工作 **4 小时 2 分 17 秒**，调用工具 375 次，修改了 6 个原生内核源码文件。一次用户发起，未人工续跑。报告区分了会话记录、Agent 自测与尚待独立验收的结果，不给出正式分数。
+
+两个可复用的观察：前三次正常停止后都收到了后台完成通知；两次上下文压缩占 Pi 估算费用的 7.4%。可以用下面的命令在本地分析自己的 Pi 会话，无需 NPU 或第三方 Python 包：
+
+```bash
+python3 session_stats.py /path/to/finished-session.jsonl
+python3 -m unittest -v test_session_stats
+```
+
+## 公开示例单卡实测
 
 Ascend 950PR，CANN 9.2.2，torch 2.14.0+cpu，torch-npu 2.14.0，seed 109。计时包含 Python 分派和每次 NPU 同步；输入已在设备上。各形状预热 3 次、计时 11 次取中位数。这是普通 PyTorch 实现的观测值，不是硬件性能上限。
 

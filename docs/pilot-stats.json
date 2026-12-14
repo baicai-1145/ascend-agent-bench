@@ -1,0 +1,119 @@
+{
+  "activity": [
+    {
+      "assistant": 72,
+      "calls": 90,
+      "compactions": 0,
+      "completions": 0,
+      "start_minute": 0
+    },
+    {
+      "assistant": 60,
+      "calls": 61,
+      "compactions": 1,
+      "completions": 1,
+      "start_minute": 30
+    },
+    {
+      "assistant": 71,
+      "calls": 69,
+      "compactions": 0,
+      "completions": 1,
+      "start_minute": 60
+    },
+    {
+      "assistant": 36,
+      "calls": 35,
+      "compactions": 0,
+      "completions": 4,
+      "start_minute": 90
+    },
+    {
+      "assistant": 28,
+      "calls": 27,
+      "compactions": 0,
+      "completions": 2,
+      "start_minute": 120
+    },
+    {
+      "assistant": 33,
+      "calls": 33,
+      "compactions": 0,
+      "completions": 4,
+      "start_minute": 150
+    },
+    {
+      "assistant": 20,
+      "calls": 19,
+      "compactions": 1,
+      "completions": 0,
+      "start_minute": 180
+    },
+    {
+      "assistant": 37,
+      "calls": 37,
+      "compactions": 0,
+      "completions": 4,
+      "start_minute": 210
+    },
+    {
+      "assistant": 5,
+      "calls": 4,
+      "compactions": 0,
+      "completions": 1,
+      "start_minute": 240
+    }
+  ],
+  "assistant": {
+    "cacheRead": 51650432,
+    "cacheWrite": 0,
+    "estimated_usd": 8.9963582,
+    "input": 409589,
+    "missing_cost": 0,
+    "missing_usage": 0,
+    "output": 289172,
+    "reasoning": 192973,
+    "records": 362
+  },
+  "assistant_errors": 2,
+  "assistant_stops": 4,
+  "background_completions": 17,
+  "combined": {
+    "cacheRead": 51650432,
+    "cacheWrite": 0,
+    "estimated_usd": 9.7149362,
+    "input": 578471,
+    "missing_cost": 0,
+    "missing_usage": 0,
+    "output": 312720,
+    "reasoning": 206940,
+    "records": 364
+  },
+  "compaction": {
+    "cacheRead": 0,
+    "cacheWrite": 0,
+    "estimated_usd": 0.718578,
+    "input": 168882,
+    "missing_cost": 0,
+    "missing_usage": 0,
+    "output": 23548,
+    "reasoning": 13967,
+    "records": 2
+  },
+  "stop_to_completion_ms": [
+    1799421,
+    1323206,
+    2138854
+  ],
+  "tool_calls": 375,
+  "tool_results": 375,
+  "tools": {
+    "bash": 345,
+    "bg_jobs": 3,
+    "edit": 19,
+    "read": 2,
+    "write": 6
+  },
+  "user_messages": 1,
+  "wall_ms": 14537178
+}

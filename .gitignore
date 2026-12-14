@@ -3,3 +3,6 @@ __pycache__/
 *.pyc
 .venv/
 .DS_Store
+# Raw Pi transcripts and local archive keys are not publishable.
+*.jsonl
+*.agekey
